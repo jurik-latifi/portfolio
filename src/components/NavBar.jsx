@@ -12,7 +12,7 @@ const Navbar = () => {
       <nav className="fixed top-0 left-0 w-full z-50 bg-[#244AA5] border-b border-white/15 text-white">
         <div className="max-w-6xl mx-auto flex justify-between items-center px-5 sm:px-8 py-3">
           <a
-            href="#"
+            href="#top"
             onClick={() => setIsOpen(false)}
             className="flex items-center gap-3"
             aria-label="Jurik Latifi, home"
