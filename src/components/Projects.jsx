@@ -1,8 +1,7 @@
 import React from "react";
 import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
 
-// TODO: GitHub could not be read automatically. Edit each `desc` and `tech`
-// to match the real project, and add a `demo` URL to any deployed project.
+
 const featured = [
   { title: "AI CV Screening", desc: "Tool that uses AI to screen and evaluate CVs.", tech: [], link: "https://github.com/jurik-latifi/ai-cv-screening" },
   { title: "The Lobby Dev", desc: "", tech: [], link: "https://github.com/jurik-latifi/thelobbydev" },
