@@ -2,68 +2,73 @@ import React, { useState } from "react";
 import { FaBars, FaTimes } from "react-icons/fa";
 import logo from "../assets/jl.jpg";
 
+const menuItems = ["Skills", "Projects", "Experience", "Services", "About"];
+
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const menuItems = ["Skills", "Projects", "Services", "About"];
 
   return (
-    <nav className="fixed w-full z-50 backdrop-blur-lg bg-primary/70 shadow-2xl border-b border-white/10">
-      <div className="max-w-7xl mx-auto flex justify-between items-center px-6 py-4 relative">
-        {/* Logo */}
-        <a href="/" className="relative group">
-          {/* Gradient border + glow for desktop */}
-          <div className="w-16 h-16 rounded-full p-[2px] bg-gradient-to-r from-purple-500 via-pink-500 to-yellow-400 shadow-xl group-hover:scale-110 transition-transform">
+    <>
+      <nav className="fixed top-0 left-0 w-full z-50 bg-[#244AA5] border-b border-white/15 text-white">
+        <div className="max-w-6xl mx-auto flex justify-between items-center px-5 sm:px-8 py-3">
+          <a
+            href="#"
+            onClick={() => setIsOpen(false)}
+            className="flex items-center gap-3"
+            aria-label="Jurik Latifi, home"
+          >
             <img
               src={logo}
-              alt="Jurik Latifi Logo"
-              className="w-full h-full rounded-full object-cover border-2 border-white/30 shadow-lg"
+              alt=""
+              className="w-10 h-10 rounded-full object-cover border-2 border-[#E3B341]"
             />
+            <span className="font-display font-bold text-lg">Jurik Latifi</span>
+          </a>
+
+          <div className="hidden md:flex gap-9 font-medium">
+            {menuItems.map((item) => (
+              <a
+                key={item}
+                href={`#${item.toLowerCase()}`}
+                className="text-white/85 hover:text-[#E3B341] transition-colors"
+              >
+                {item}
+              </a>
+            ))}
           </div>
-          <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-0 h-1 bg-yellow-400 rounded-full group-hover:w-10 transition-all"></span>
-        </a>
 
-        {/* Desktop Menu */}
-        <div className="hidden md:flex space-x-12 text-lg font-semibold text-white tracking-wide">
-          {menuItems.map((item, index) => (
-            <a
-              key={index}
-              href={`#${item.toLowerCase()}`}
-              className="relative group px-2 py-1 rounded-md hover:text-yellow-400 transition-colors"
-            >
-              {item}
-              <span className="absolute left-0 -bottom-1 w-0 h-0.5 bg-yellow-400 rounded-full group-hover:w-full transition-all"></span>
-              <span className="absolute inset-0 rounded-md bg-yellow-400/20 opacity-0 group-hover:opacity-30 transition-opacity blur-sm"></span>
-            </a>
-          ))}
+          <button
+            type="button"
+            className="md:hidden text-2xl p-2"
+            onClick={() => setIsOpen((open) => !open)}
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
+          >
+            {isOpen ? <FaTimes /> : <FaBars />}
+          </button>
         </div>
+      </nav>
 
-        {/* Mobile Hamburger Icon */}
-        <div
-          className="md:hidden text-2xl cursor-pointer text-white z-50"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          {isOpen ? <FaTimes /> : <FaBars />}
-        </div>
-      </div>
-
-      {/* Mobile Menu Drop-Down Modal */}
+      {/* Mobile menu: outside <nav> so it covers the whole screen */}
       <div
-        className={`md:hidden fixed top-0 left-0 w-full h-screen bg-primary/95 backdrop-blur-md flex flex-col items-center pt-24 space-y-10 text-2xl text-white font-bold transition-transform duration-300 ${
-          isOpen ? "translate-y-0 opacity-100 pointer-events-auto" : "-translate-y-full opacity-0 pointer-events-none"
+        className={`md:hidden fixed inset-0 z-40 bg-[#14295F] text-white flex flex-col items-center pt-28 gap-8 font-display text-3xl font-bold transition-all duration-300 ${
+          isOpen
+            ? "opacity-100 visible"
+            : "opacity-0 invisible pointer-events-none"
         }`}
       >
-        {menuItems.map((item, index) => (
+        {menuItems.map((item) => (
           <a
-            key={index}
+            key={item}
             href={`#${item.toLowerCase()}`}
             onClick={() => setIsOpen(false)}
-            className="px-6 py-3 rounded-lg hover:bg-yellow-400/20 hover:text-yellow-400 transition-all"
+            className="hover:text-[#E3B341] transition-colors"
           >
             {item}
           </a>
         ))}
       </div>
-    </nav>
+    </>
   );
 };
 
