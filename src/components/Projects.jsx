@@ -10,7 +10,7 @@ const featured = [
 ];
 
 const more = [
-  { title: "Portfolio Website", tech: ["React", "Tailwind"], link: "https://github.com/jurik-latifi/portfolio", demo: "https://portfolio-jurik.vercel.app/" },
+  { title: "Portfolio Website", tech: ["React", "Tailwind"], link: "https://github.com/jurik-latifi/portfolio", demo: "https://jurik.vercel.app/" },
   { title: "Wox Training App", tech: ["React", "Express.js"], link: "https://github.com/juriklatifi/wox-training-app" },
   { title: "Shpiragu E-commerce", tech: ["React"], link: "https://github.com/florentimeri/shpiragu" },
   { title: "Parking Prishtina", tech: ["HTML", "CSS"], link: "https://github.com/juriklatifi/Parking-Prishtina" },
